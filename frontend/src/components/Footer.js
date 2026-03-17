@@ -64,7 +64,7 @@ export default function Footer() {
               <img 
                 src="/images/logo.png" 
                 alt="Barnsley Window" 
-                className="h-14 lg:h-16 w-auto object-contain brightness-0 invert"
+                className="h-14 lg:h-16 w-auto object-contain"
               />
             </div>
             <p className="text-sm leading-relaxed mb-6">

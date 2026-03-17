@@ -1,8 +1,16 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
+import { useTranslation } from '../contexts/LanguageContext';
 import { toast } from 'sonner';
-import { Eye, EyeOff } from 'lucide-react';
+import { Eye, EyeOff, LogIn, UserPlus, Mail, Lock, User, Phone } from 'lucide-react';
+
+const LOGIN_TEXTS = [
+  'Sign In', 'Create Account', 'Welcome back to Barnsley Window', 'Join Barnsley Window today',
+  'Full Name', 'Phone', 'Email Address', 'Password', 'Please wait...',
+  'Already have an account?', "Don't have an account?", 'Create one',
+  'Demo Accounts:', 'Admin:', 'Customer:'
+];
 
 export default function Login() {
   const [isRegister, setIsRegister] = useState(false);
@@ -13,6 +21,7 @@ export default function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const { login, register } = useAuth();
+  const { t } = useTranslation(LOGIN_TEXTS);
   const navigate = useNavigate();
 
   const handleSubmit = async (e) => {
@@ -40,14 +49,14 @@ export default function Login() {
       <div className="container mx-auto px-4 max-w-md py-12">
         <div className="bg-white rounded-sm p-8 border border-gray-100">
           <div className="text-center mb-8">
-            <div className="w-12 h-12 bg-red-600 flex items-center justify-center rounded-sm mx-auto mb-4">
-              <span className="text-white font-serif text-lg font-bold">B</span>
+            <div className="w-14 h-14 bg-red-600 flex items-center justify-center rounded-sm mx-auto mb-4">
+              {isRegister ? <UserPlus className="w-7 h-7 text-white" /> : <LogIn className="w-7 h-7 text-white" />}
             </div>
             <h1 className="text-2xl text-[#1C1C1E] font-serif" data-testid="login-title">
-              {isRegister ? 'Create Account' : 'Sign In'}
+              {isRegister ? (t['Create Account'] || 'Create Account') : (t['Sign In'] || 'Sign In')}
             </h1>
             <p className="text-sm text-gray-500 mt-2">
-              {isRegister ? 'Join Barnsley Window today' : 'Welcome back to Barnsley Window'}
+              {isRegister ? (t['Join Barnsley Window today'] || 'Join Barnsley Window today') : (t['Welcome back to Barnsley Window'] || 'Welcome back to Barnsley Window')}
             </p>
           </div>
 
@@ -55,7 +64,10 @@ export default function Login() {
             {isRegister && (
               <>
                 <div>
-                  <label className="block text-sm font-medium mb-1.5">Full Name</label>
+                  <label className="flex items-center gap-2 text-sm font-medium mb-1.5">
+                    <User className="w-4 h-4 text-gray-400" />
+                    {t['Full Name'] || 'Full Name'}
+                  </label>
                   <input
                     type="text"
                     required
@@ -67,7 +79,10 @@ export default function Login() {
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium mb-1.5">Phone</label>
+                  <label className="flex items-center gap-2 text-sm font-medium mb-1.5">
+                    <Phone className="w-4 h-4 text-gray-400" />
+                    {t['Phone'] || 'Phone'}
+                  </label>
                   <input
                     type="tel"
                     value={phone}
@@ -80,7 +95,10 @@ export default function Login() {
               </>
             )}
             <div>
-              <label className="block text-sm font-medium mb-1.5">Email Address</label>
+              <label className="flex items-center gap-2 text-sm font-medium mb-1.5">
+                <Mail className="w-4 h-4 text-gray-400" />
+                {t['Email Address'] || 'Email Address'}
+              </label>
               <input
                 type="email"
                 required
@@ -92,7 +110,10 @@ export default function Login() {
               />
             </div>
             <div>
-              <label className="block text-sm font-medium mb-1.5">Password</label>
+              <label className="flex items-center gap-2 text-sm font-medium mb-1.5">
+                <Lock className="w-4 h-4 text-gray-400" />
+                {t['Password'] || 'Password'}
+              </label>
               <div className="relative">
                 <input
                   type={showPassword ? 'text' : 'password'}
@@ -115,21 +136,25 @@ export default function Login() {
             <button
               type="submit"
               disabled={submitting}
-              className="w-full bg-red-600 text-white py-3 font-semibold text-sm uppercase tracking-wider hover:bg-red-700 transition-colors rounded-sm disabled:opacity-50"
+              className="w-full bg-red-600 text-white py-3 font-semibold text-sm uppercase tracking-wider hover:bg-red-700 transition-colors rounded-sm disabled:opacity-50 flex items-center justify-center gap-2"
               data-testid="login-submit"
             >
-              {submitting ? 'Please wait...' : isRegister ? 'Create Account' : 'Sign In'}
+              {submitting ? (t['Please wait...'] || 'Please wait...') : isRegister ? (
+                <><UserPlus className="w-4 h-4" /> {t['Create Account'] || 'Create Account'}</>
+              ) : (
+                <><LogIn className="w-4 h-4" /> {t['Sign In'] || 'Sign In'}</>
+              )}
             </button>
           </form>
 
           <p className="text-center text-sm text-gray-500 mt-6">
-            {isRegister ? 'Already have an account?' : "Don't have an account?"}{' '}
+            {isRegister ? (t['Already have an account?'] || 'Already have an account?') : (t["Don't have an account?"] || "Don't have an account?")}{' '}
             <button
               onClick={() => setIsRegister(!isRegister)}
               className="text-red-600 font-semibold hover:underline"
               data-testid="toggle-auth-mode"
             >
-              {isRegister ? 'Sign In' : 'Create one'}
+              {isRegister ? (t['Sign In'] || 'Sign In') : (t['Create one'] || 'Create one')}
             </button>
           </p>
 

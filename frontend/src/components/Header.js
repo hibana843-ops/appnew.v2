@@ -4,7 +4,7 @@ import { useCart } from '../contexts/CartContext';
 import { useAuth } from '../contexts/AuthContext';
 import { useLanguage, useTranslation } from '../contexts/LanguageContext';
 import { useCurrency, CURRENCIES } from '../contexts/CurrencyContext';
-import { ShoppingCart, User, Menu, X, Search, Phone, ChevronDown, Globe, Coins } from 'lucide-react';
+import { ShoppingCart, User, Menu, X, Search, Phone, ChevronDown, Globe, Coins, LayoutGrid, DoorOpen, Settings, Info, MessageCircle } from 'lucide-react';
 
 // Static texts for translation
 const HEADER_TEXTS = [
@@ -57,11 +57,11 @@ export default function Header() {
   }, []);
   
   const navLinks = [
-    { href: '/windows', label: t['Windows'] || 'Windows' },
-    { href: '/doors', label: t['Doors'] || 'Doors' },
-    { href: '/configurator', label: t['Configurator'] || 'Configurator' },
-    { href: '/about', label: t['About'] || 'About' },
-    { href: '/contact', label: t['Contact'] || 'Contact' },
+    { href: '/windows', label: t['Windows'] || 'Windows', icon: LayoutGrid },
+    { href: '/doors', label: t['Doors'] || 'Doors', icon: DoorOpen },
+    { href: '/configurator', label: t['Configurator'] || 'Configurator', icon: Settings },
+    { href: '/about', label: t['About'] || 'About', icon: Info },
+    { href: '/contact', label: t['Contact'] || 'Contact', icon: MessageCircle },
   ];
 
   return (
@@ -195,11 +195,6 @@ export default function Header() {
               src="/images/logo.png" 
               alt="Barnsley Window" 
               className="h-14 lg:h-16 w-auto object-contain"
-              style={{ 
-                filter: 'drop-shadow(0 2px 4px rgba(0,0,0,0.2))',
-                mixBlendMode: 'multiply',
-                backgroundColor: 'transparent'
-              }}
             />
           </Link>
           
@@ -209,13 +204,14 @@ export default function Header() {
               <Link
                 key={link.href}
                 to={link.href}
-                className={`text-sm font-medium transition-colors ${
+                className={`flex items-center gap-2 text-sm font-medium transition-colors ${
                   location.pathname === link.href 
                     ? 'text-red-600' 
                     : 'text-white/80 hover:text-white'
                 }`}
                 data-testid={`nav-${link.href.replace('/', '')}`}
               >
+                <link.icon className="w-4 h-4" />
                 {link.label}
               </Link>
             ))}
@@ -296,12 +292,13 @@ export default function Header() {
                 <Link
                   key={link.href}
                   to={link.href}
-                  className={`py-3 px-4 rounded-sm text-sm font-medium transition-colors ${
+                  className={`py-3 px-4 rounded-sm text-sm font-medium transition-colors flex items-center gap-3 ${
                     location.pathname === link.href 
                       ? 'bg-red-600 text-white' 
                       : 'text-white/80 hover:bg-white/10'
                   }`}
                 >
+                  <link.icon className="w-5 h-5" />
                   {link.label}
                 </Link>
               ))}
