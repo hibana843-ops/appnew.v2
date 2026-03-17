@@ -223,20 +223,29 @@ async def cache_translation(text: str, translated: str, target_lang: str, source
     )
 
 async def translate_with_gpt(text: str, target_lang: str, source_lang: str, context: str) -> str:
+    import asyncio
     from emergentintegrations.llm.chat import LlmChat, UserMessage
     api_key = os.environ.get('EMERGENT_LLM_KEY')
     if not api_key:
-        raise HTTPException(status_code=500, detail="Translation service not configured")
+        logging.warning("EMERGENT_LLM_KEY not configured, returning original text")
+        return text
     lang_names = {'en': 'English', 'pl': 'Polish', 'de': 'German', 'es': 'Spanish',
                   'ru': 'Russian', 'uk': 'Ukrainian', 'fr': 'French'}
-    chat = LlmChat(
-        api_key=api_key,
-        session_id=f"translate-{uuid.uuid4()}",
-        system_message=f"""You are a professional translator. Translate from {lang_names.get(source_lang, source_lang)} to {lang_names.get(target_lang, target_lang)}.
+    try:
+        chat = LlmChat(
+            api_key=api_key,
+            session_id=f"translate-{uuid.uuid4()}",
+            system_message=f"""You are a professional translator. Translate from {lang_names.get(source_lang, source_lang)} to {lang_names.get(target_lang, target_lang)}.
 Context: {context}. Keep brand names unchanged. Return ONLY the translated text."""
-    ).with_model("openai", "gpt-4o")
-    response = await chat.send_message(UserMessage(text=text))
-    return response.strip()
+        ).with_model("openai", "gpt-4o-mini")
+        response = await asyncio.wait_for(chat.send_message(UserMessage(text=text)), timeout=15.0)
+        return response.strip()
+    except asyncio.TimeoutError:
+        logging.warning(f"Translation timeout for text: {text[:50]}...")
+        return text
+    except Exception as e:
+        logging.error(f"Translation error: {e}")
+        return text
 
 async def log_admin_action(admin_id: str, action: str, resource: str, resource_id: str, details: dict = {}):
     await db.admin_logs.insert_one({

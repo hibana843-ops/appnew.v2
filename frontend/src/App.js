@@ -12,6 +12,9 @@ import About from "./pages/About";
 import Contact from "./pages/Contact";
 import Login from "./pages/Login";
 import Cart from "./pages/Cart";
+import Checkout from "./pages/Checkout";
+import Account from "./pages/Account";
+import ProductDetail from "./pages/ProductDetail";
 import Admin from "./pages/Admin";
 import NotFound from "./pages/NotFound";
 import "./App.css";
@@ -53,9 +56,9 @@ function AppRoutes() {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Login />} />
         <Route path="/cart" element={<Cart />} />
-        <Route path="/checkout" element={<Cart />} />
-        <Route path="/account" element={<Home />} />
-        <Route path="/product/:slug" element={<Home />} />
+        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/account" element={<Account />} />
+        <Route path="/product/:slug" element={<ProductDetail />} />
         <Route path="/admin" element={<ProtectedAdmin />} />
         <Route path="/admin/*" element={<ProtectedAdmin />} />
         <Route path="*" element={<NotFound />} />
