@@ -298,10 +298,16 @@ export const STATIC_TRANSLATIONS = {
     'Sliding Sash Window': 'Подъёмное окно',
     'Tilt & Turn Window': 'Поворотно-откидное окно',
     'Bay Window': 'Эркерное окно',
+    'Bay Window System': 'Система эркерных окон',
     'Composite Front Door': 'Композитная входная дверь',
     'Bi-Fold Doors': 'Складные двери',
     'Patio Doors': 'Патио двери',
     'French Doors': 'Французские двери',
+    'Aluminium Bi-Fold': 'Алюминиевые складные',
+    'Classic Patio Door': 'Классическая патио дверь',
+    'Traditional French Door': 'Традиционная французская дверь',
+    'Modern Composite Door': 'Современная композитная дверь',
+    'Contemporary Composite Door': 'Современная композитная дверь',
     
     // ============ SUBCATEGORIES ============
     'CASEMENT': 'СТВОРЧАТОЕ',

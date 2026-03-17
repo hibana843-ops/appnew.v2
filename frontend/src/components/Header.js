@@ -191,11 +191,13 @@ export default function Header() {
         <div className="flex items-center justify-between h-20 lg:h-24">
           {/* Logo - larger with transparent background effect */}
           <Link to="/" className="flex items-center" data-testid="logo-link">
-            <img 
-              src="/images/logo.png" 
-              alt="Barnsley Window" 
-              className="h-14 lg:h-16 w-auto object-contain"
-            />
+            <div className="bg-white rounded-lg p-1.5">
+              <img 
+                src="/images/logo.png" 
+                alt="Barnsley Window" 
+                className="h-12 lg:h-14 w-auto object-contain"
+              />
+            </div>
           </Link>
           
           {/* Desktop nav */}

@@ -2,8 +2,9 @@ import { Link } from 'react-router-dom';
 import { Shield, Award, Truck, Wrench, Star, ArrowRight } from 'lucide-react';
 import { PRODUCTS, REVIEWS } from '../lib/store';
 import { useCart } from '../contexts/CartContext';
-import { useTranslation } from '../contexts/LanguageContext';
+import { useLanguage, useTranslation } from '../contexts/LanguageContext';
 import { useCurrency } from '../contexts/CurrencyContext';
+import { getStaticTranslation } from '../lib/translations';
 import { toast } from 'sonner';
 
 const HERO_IMG = 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1600&h=900&fit=crop';
@@ -46,7 +47,14 @@ const HOME_TEXTS = [
 export default function Home() {
   const { addItem } = useCart();
   const { t } = useTranslation(HOME_TEXTS);
+  const { language } = useLanguage();
   const { formatPrice } = useCurrency();
+  
+  // Helper function to translate product fields
+  const translateProduct = (text) => {
+    if (language === 'en') return text;
+    return getStaticTranslation(text, language) || text;
+  };
   
   const popularProducts = PRODUCTS.filter(p => p.badge || p.rating >= 4.7).slice(0, 4);
 
@@ -176,14 +184,14 @@ export default function Home() {
                   <div className="relative aspect-square overflow-hidden bg-gray-50">
                     <img src={product.images[0]} alt={product.name} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                     {product.badge && (
-                      <span className="absolute top-3 left-3 bg-red-600 text-white text-xs font-bold px-3 py-1 uppercase tracking-wider">{product.badge}</span>
+                      <span className="absolute top-3 left-3 bg-red-600 text-white text-xs font-bold px-3 py-1 uppercase tracking-wider">{translateProduct(product.badge)}</span>
                     )}
                   </div>
                 </Link>
                 <div className="p-4">
-                  <p className="text-xs text-gray-500 uppercase tracking-wider mb-1">{product.subcategory}</p>
+                  <p className="text-xs text-gray-500 uppercase tracking-wider mb-1">{translateProduct(product.subcategory)}</p>
                   <Link to={`/product/${product.slug}`}>
-                    <h3 className="font-semibold text-[#1C1C1E] group-hover:text-red-600 transition-colors mb-2">{product.name}</h3>
+                    <h3 className="font-semibold text-[#1C1C1E] group-hover:text-red-600 transition-colors mb-2">{translateProduct(product.name)}</h3>
                   </Link>
                   <div className="flex items-center gap-1 mb-3">
                     {Array.from({ length: 5 }).map((_, j) => (

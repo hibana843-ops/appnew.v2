@@ -49,8 +49,12 @@ export default function Login() {
       <div className="container mx-auto px-4 max-w-md py-12">
         <div className="bg-white rounded-sm p-8 border border-gray-100">
           <div className="text-center mb-8">
-            <div className="w-14 h-14 bg-red-600 flex items-center justify-center rounded-sm mx-auto mb-4">
-              {isRegister ? <UserPlus className="w-7 h-7 text-white" /> : <LogIn className="w-7 h-7 text-white" />}
+            <div className="mx-auto mb-4">
+              <img 
+                src="/images/logo.png" 
+                alt="Barnsley Window" 
+                className="h-16 w-auto object-contain mx-auto"
+              />
             </div>
             <h1 className="text-2xl text-[#1C1C1E] font-serif" data-testid="login-title">
               {isRegister ? (t['Create Account'] || 'Create Account') : (t['Sign In'] || 'Sign In')}
