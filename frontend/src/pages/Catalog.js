@@ -6,6 +6,7 @@ import { useLanguage, useTranslation } from '../contexts/LanguageContext';
 import { useCurrency } from '../contexts/CurrencyContext';
 import { useLocalizedProducts, getLocalizedProduct } from '../hooks/useLocalizedProducts';
 import { PRODUCTS as STATIC_PRODUCTS } from '../lib/store';
+import { getStaticTranslation } from '../lib/translations';
 import { toast } from 'sonner';
 
 const HERO_IMGS = {
@@ -50,6 +51,12 @@ export default function Catalog({ category }) {
   const { t } = useTranslation(CATALOG_TEXTS);
   const { language } = useLanguage();
   const { formatPrice } = useCurrency();
+  
+  // Helper function to translate filter values
+  const translateFilter = (text) => {
+    if (language === 'en') return text;
+    return getStaticTranslation(text, language) || text;
+  };
   
   // Fetch products from API with translations
   const { products: apiProducts, loading } = useLocalizedProducts(category);
@@ -172,7 +179,7 @@ export default function Catalog({ category }) {
                         onChange={() => setSelectedType(selectedType === type ? '' : type)}
                         className="accent-red-600"
                       />
-                      <span className="group-hover:text-red-600 transition-colors">{type}</span>
+                      <span className="group-hover:text-red-600 transition-colors">{translateFilter(type)}</span>
                     </label>
                   ))}
                 </div>
@@ -191,7 +198,7 @@ export default function Catalog({ category }) {
                         onChange={() => setSelectedMaterial(selectedMaterial === mat ? '' : mat)}
                         className="accent-red-600"
                       />
-                      <span className="group-hover:text-red-600 transition-colors">{mat}</span>
+                      <span className="group-hover:text-red-600 transition-colors">{translateFilter(mat)}</span>
                     </label>
                   ))}
                 </div>
@@ -209,7 +216,7 @@ export default function Catalog({ category }) {
                         selectedColor === color ? 'bg-[#1C1C1E] text-white border-[#1C1C1E]' : 'border-gray-200 hover:border-red-600'
                       }`}
                     >
-                      {color}
+                      {translateFilter(color)}
                     </button>
                   ))}
                 </div>
@@ -258,7 +265,7 @@ export default function Catalog({ category }) {
                       <div className="relative aspect-square overflow-hidden bg-gray-50">
                         <img src={product.images[0]} alt={product.name} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
                         {product.badge && (
-                          <span className="absolute top-3 left-3 bg-red-600 text-white text-xs font-bold px-3 py-1 uppercase tracking-wider">{product.badge}</span>
+                          <span className="absolute top-3 left-3 bg-red-600 text-white text-xs font-bold px-3 py-1 uppercase tracking-wider">{translateFilter(product.badge)}</span>
                         )}
                         {product.salePrice && (
                           <span className="absolute top-3 right-3 bg-[#1C1C1E] text-white text-xs font-bold px-3 py-1">
@@ -268,9 +275,9 @@ export default function Catalog({ category }) {
                       </div>
                     </Link>
                     <div className="p-4">
-                      <p className="text-xs text-gray-500 uppercase tracking-wider mb-1">{product.subcategory}</p>
+                      <p className="text-xs text-gray-500 uppercase tracking-wider mb-1">{translateFilter(product.subcategory)}</p>
                       <Link to={`/product/${product.slug}`}>
-                        <h3 className="font-semibold text-[#1C1C1E] group-hover:text-red-600 transition-colors mb-2">{product.name}</h3>
+                        <h3 className="font-semibold text-[#1C1C1E] group-hover:text-red-600 transition-colors mb-2">{translateFilter(product.name)}</h3>
                       </Link>
                       <div className="flex items-center gap-1 mb-3">
                         {Array.from({ length: 5 }).map((_, j) => (
@@ -318,9 +325,9 @@ export default function Catalog({ category }) {
                     </Link>
                     <div className="flex-1 flex flex-col justify-between">
                       <div>
-                        <p className="text-xs text-gray-500 uppercase tracking-wider mb-1">{product.subcategory}</p>
+                        <p className="text-xs text-gray-500 uppercase tracking-wider mb-1">{translateFilter(product.subcategory)}</p>
                         <Link to={`/product/${product.slug}`}>
-                          <h3 className="font-semibold text-lg text-[#1C1C1E] group-hover:text-red-600 transition-colors">{product.name}</h3>
+                          <h3 className="font-semibold text-lg text-[#1C1C1E] group-hover:text-red-600 transition-colors">{translateFilter(product.name)}</h3>
                         </Link>
                         <p className="text-sm text-gray-500 mt-1 line-clamp-2">{product.description}</p>
                       </div>

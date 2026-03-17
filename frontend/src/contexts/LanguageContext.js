@@ -1,5 +1,6 @@
-import { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import { createContext, useContext, useState, useEffect, useCallback, useMemo } from 'react';
 import axios from 'axios';
+import { getStaticTranslation, getStaticTranslations } from '../lib/translations';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 const API = `${BACKEND_URL}/api`;
@@ -230,20 +231,58 @@ export function useTranslation(texts) {
   const [translated, setTranslated] = useState({});
   const [loading, setLoading] = useState(true);
 
+  // Memoize the texts array to prevent unnecessary re-renders
+  const textsKey = useMemo(() => texts.join('|'), [texts]);
+
   useEffect(() => {
     let mounted = true;
     
     const doTranslate = async () => {
+      // For English, just return original texts
       if (language === 'en') {
         setTranslated(texts.reduce((acc, t) => ({ ...acc, [t]: t }), {}));
         setLoading(false);
         return;
       }
       
-      setLoading(true);
-      const result = await translateBatch(texts);
+      // First, try to get static translations (instant)
+      const staticTranslations = getStaticTranslations(language);
+      const result = {};
+      const needsApiTranslation = [];
+      
+      for (const text of texts) {
+        const staticTrans = staticTranslations[text];
+        if (staticTrans) {
+          result[text] = staticTrans;
+        } else {
+          needsApiTranslation.push(text);
+          result[text] = text; // Fallback to original while loading
+        }
+      }
+      
+      // Set static translations immediately
       if (mounted) {
         setTranslated(result);
+      }
+      
+      // If all texts have static translations, we're done
+      if (needsApiTranslation.length === 0) {
+        setLoading(false);
+        return;
+      }
+      
+      // Fetch remaining translations from API
+      setLoading(true);
+      try {
+        const apiResult = await translateBatch(needsApiTranslation);
+        if (mounted) {
+          setTranslated(prev => ({ ...prev, ...apiResult }));
+        }
+      } catch (err) {
+        console.error('Translation error:', err);
+      }
+      
+      if (mounted) {
         setLoading(false);
       }
     };
@@ -251,7 +290,7 @@ export function useTranslation(texts) {
     doTranslate();
     
     return () => { mounted = false; };
-  }, [language, texts, translateBatch]);
+  }, [language, textsKey, translateBatch]);
 
   return { t: translated, loading };
 }
